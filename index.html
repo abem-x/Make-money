@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>VYROX_x.e // Terminal Simulation</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000;color:#39ff14;font-family:Consolas,"Courier New",monospace;overflow:hidden}
+body{padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+#screen{height:100%;display:flex;flex-direction:column;max-width:1000px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #145d12;padding:12px 2px;font-size:12px;letter-spacing:1px}
+.brand{font-weight:bold;text-shadow:0 0 8px #39ff14}
+.pill{border:1px solid #237e1b;padding:4px 7px;color:#8aff7b;font-size:10px}
+#console{flex:1;overflow:hidden;padding:12px 2px;font-size:clamp(12px,2.8vw,15px);line-height:1.5;text-shadow:0 0 5px #1cff00;white-space:pre-wrap;overflow-wrap:anywhere}
+.line{min-height:1.5em}
+.muted{color:#7eaa78;text-shadow:none}
+.warn{color:#d4ff62}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #145d12}
+button{background:#001700;color:#6dff59;border:1px solid #39ff14;padding:10px 12px;font:inherit;font-size:12px;letter-spacing:.5px}
+button:active{background:#0b3908}
+#final{display:none;position:fixed;inset:0;background:#000;z-index:5;align-items:center;justify-content:center;text-align:center;padding:20px;flex-direction:column}
+#final h1{font-size:clamp(28px,8vw,64px);margin:8px 0;color:#39ff14;text-shadow:0 0 8px #39ff14,0 0 24px #16a500;letter-spacing:2px}
+#final .small{font-size:12px;color:#a4e99b;line-height:1.7}
+#final .disclaimer{margin-top:24px;border:1px solid #287b20;padding:10px 12px;color:#b5ffad;font-size:11px;max-width:440px;line-height:1.5}
+.cursor{display:inline-block;width:8px;height:1em;background:#39ff14;vertical-align:-2px;animation:blink .8s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+</style>
+</head>
+<body>
+<div id="screen">
+<header><span class="brand">VYROX_x.e // TERMINAL</span><span class="pill">LOCAL DEMO • OFFLINE</span></header>
+<div id="console" aria-live="polite">
+<div class="line">VYROX_x.e TERMINAL SIMULATOR [Version 1.0]</div>
+<div class="line muted">(c) VYROX_x.e. All visual output is simulated.</div>
+<div class="line">&nbsp;</div>
+<div class="line">C:\VYROX&gt; initializing_demo.exe</div>
+</div>
+<div class="controls">
+<button id="fs">[ ENTER FULL SCREEN ]</button>
+<button id="skip">[ SKIP TO END ]</button>
+<button id="restart">[ RESTART ]</button>
+</div>
+</div>
+<div id="final">
+<div class="small">----------------------------------------</div>
+<div class="small">VYROX_x.e // TERMINAL SIMULATION</div>
+<h1>HACKED BY<br>VYROX_x.e</h1>
+<div class="small">DEMO SEQUENCE COMPLETE</div>
+<div class="disclaimer">SIMULATION ONLY — no device, account, network, files, or personal data were accessed or changed.</div>
+<button id="again" style="margin-top:20px">[ RUN AGAIN ]</button>
+</div>
+<script>
+const con=document.getElementById('console'),finalScreen=document.getElementById('final');
+const lines=[
+"C:\\VYROX> loading visual modules...",
+"[ OK ] terminal interface initialized",
+"[ DEMO ] preparing fictional system log",
+"C:\\VYROX> check_environment --local-demo",
+"[ OK ] running in browser sandbox",
+"[ INFO ] external network connections: none",
+"[ DEMO ] generating sample diagnostic output",
+"node_01 ................. SIMULATED",
+"node_02 ................. SIMULATED",
+"security_state .......... DEMO MODE",
+"data_access ............. NONE",
+"C:\\VYROX> rendering final sequence...",
+"[ OK ] visual sequence complete"
+];
+let timers=[],i=0;
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function addLine(t,cls=""){let d=document.createElement('div');d.className='line '+cls;d.textContent=t;con.appendChild(d);con.scrollTop=con.scrollHeight}
+function finish(){clearTimers();finalScreen.style.display='flex'}
+function run(){clearTimers();i=0;finalScreen.style.display='none';con.innerHTML='';addLine('VYROX_x.e TERMINAL SIMULATOR [Version 1.0]');addLine('(c) VYROX_x.e. All visual output is simulated.','muted');addLine('');function step(){if(i>=lines.length){timers.push(setTimeout(finish,900));return}addLine(lines[i],lines[i].startsWith('[ INFO ]')?'warn':'');i++;timers.push(setTimeout(step,520))}timers.push(setTimeout(step,500))}
+document.getElementById('fs').addEventListener('click',async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){alert('Full-screen is not available in this browser. Use its menu and choose Full screen.')}});
+document.getElementById('skip').addEventListener('click',finish);
+document.getElementById('restart').addEventListener('click',run);
+document.getElementById('again').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
